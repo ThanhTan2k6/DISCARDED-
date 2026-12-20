@@ -1,24 +1,45 @@
 # DISCARDED
 
-Game giải đố đi cảnh 2.5D trong môi trường 3D. Clone #409 tỉnh dậy giữa khu phế thải quỹ đạo. Khi một clone chết, xác vẫn nằm lại và có thể thay đổi cách clone tiếp theo vượt qua căn phòng.
+Puzzle-platformer 2.5D/3D kết hợp trinh thám vũ trụ. Clone #409 tỉnh dậy trên Vanguard-07. Xác các clone đã chết ở lại trong môi trường và trở thành một phần lời giải.
 
-## Mốc đầu tiên
+## Mở trên máy thứ hai
 
-Lát cắt chơi được trong khoảng 3–5 phút cho đội hai người. Người chơi thoát khỏi buồng ấp, dùng xác clone để vượt máy dập, đọc phiếu bảo trì để tìm pin mở cửa, rồi kích hoạt hologram và nhìn thấy các kén trôi ngoài cửa kính.
+1. Clone repo khi hai nhánh đã được đưa lên GitHub. Dùng nhánh `dev` để phát triển.
+2. Cài **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)** trong Unity Hub. Chọn **Add project from disk** và trỏ vào thư mục `game/`.
+3. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm **Play**. Đây là scene kiểm tra scaffold, có root `VerticalSlice`. Các script đang ở dạng skeleton Phase 0.
 
-- [Baseline thiết kế](https://docs.google.com/document/d/1vWsWxXD490iaQ9hZpghjD7VdCZ34X4hd3x707LqpkuU/edit?tab=t.0)
-- [Spec lát cắt](docs/vertical-slice.md)
-- [Spec hệ thống manh mối](docs/clues.md)
-- [Các phase và phân công](docs/production-plan.md)
-- [Quy tắc Git và tích hợp](CONTRIBUTING.md)
-- [Hướng dẫn cho agent trong repo](AGENTS.md)
+```powershell
+git clone https://github.com/ThanhTan2k6/DISCARDED-.git
+Set-Location DISCARDED-
+git switch dev
+```
+
+Kiểm tra import và biên dịch từ thư mục repo bằng PowerShell. Sửa đường dẫn Editor theo máy.
+
+```powershell
+$unity = 'C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Unity.exe'
+$log = Join-Path ([IO.Path]::GetTempPath()) 'discarded-unity.log'
+$check = Start-Process -FilePath $unity -ArgumentList @(
+    '-batchmode', '-nographics', '-quit',
+    '-projectPath', ('"' + (Resolve-Path .\game).Path + '"'),
+    '-logFile', ('"' + $log + '"')
+) -WindowStyle Hidden -Wait -PassThru
+$check.ExitCode
+Get-Content -LiteralPath $log -Tail 30
+```
 
 ## Cấu trúc
 
 | Thư mục | Nội dung |
 | --- | --- |
-| `docs/` | Spec sản xuất và tiêu chí nghiệm thu |
-| `game/` | Project engine, scene, scripts và tài nguyên đã import |
-| `assets/source/` | File nguồn Blender, texture và âm thanh trước khi import |
+| `docs/` | GDD, specs, pipeline asset và phân công |
+| `assets/source/` | File Blender/Astra, texture và audio nguồn |
+| `game/Assets/` | Models, Textures, Materials, Audio, Shaders, Scenes và Scripts |
+| `game/Packages/`, `game/ProjectSettings/` | Phụ thuộc và cấu hình dùng chung của Unity |
 
-Repo hiện có khung sản xuất. Project engine, phiên bản và hướng dẫn chạy sẽ được thêm khi hoàn thành Phase 0.
+- [GDD trong repo](docs/baseline.md) · [Google Docs gốc](https://docs.google.com/document/d/1vWsWxXD490iaQ9hZpghjD7VdCZ34X4hd3x707LqpkuU/edit?tab=t.0)
+- [Pipeline asset](docs/asset_pipeline.md) · [Spec lát cắt](docs/vertical-slice.md) · [Manh mối](docs/clues.md) · [Các phase](docs/production-plan.md)
+
+## Git
+
+`main` giữ bản đã duyệt. `dev` dùng để tích hợp. Tạo `feat/*` hoặc `art/*` từ `dev`, squash merge PR về `dev`, rồi merge PR `dev → main` bằng merge commit sau khi kiểm thử. Xem [lệnh Git, xử lý conflict và quy tắc review](CONTRIBUTING.md).

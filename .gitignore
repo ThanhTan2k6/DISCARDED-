@@ -6,6 +6,34 @@ Thumbs.db
 
 # Generated builds and temporary exports
 /builds/
-/game/builds/
 /exports/
 *.blend[1-9]
+*.blend[0-9][0-9]
+
+# Unity generated files and local settings
+/game/[Ll]ibrary/
+/game/[Tt]emp/
+/game/[Oo]bj/
+/game/[Bb]uild/
+/game/[Bb]uilds/
+/game/[Ll]ogs/
+/game/[Uu]ser[Ss]ettings/
+/game/[Mm]emoryCaptures/
+/game/[Rr]ecordings/
+/game/.vs/
+/game/.idea/
+/game/*.csproj
+/game/*.sln
+/game/*.slnx
+/game/*.user
+/game/*.pidb
+/game/*.booproj
+/game/*.svd
+/game/*.opendb
+/game/*.VC.db
+/game/sysinfo.txt
+/game/*.apk
+/game/*.aab
+/game/*.unitypackage
+/game/*.app
+/game/*.log

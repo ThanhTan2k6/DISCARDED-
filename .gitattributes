@@ -1,5 +1,11 @@
 * text=auto
 *.md text eol=lf
+docs/baseline.md whitespace=-blank-at-eol
+*.cs text eol=lf
+*.meta text eol=lf
+*.unity text eol=lf
+*.asset text eol=lf
+*.mat text eol=lf
 *.blend binary
 *.glb binary
 *.fbx binary

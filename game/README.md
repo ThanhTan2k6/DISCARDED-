@@ -1,3 +1,3 @@
-# Project game
+# Project Unity
 
-Đặt project engine tại thư mục này sau Phase 0. Scene lát cắt bắt đầu từ buồng ấp và kết thúc ở terminal hologram. Xem [spec lát cắt](../docs/vertical-slice.md) và [kế hoạch sản xuất](../docs/production-plan.md).
+Mở thư mục này bằng Unity Hub với Editor `6000.3.10f1`. `Assets/Scenes/VerticalSlice/VerticalSlice.unity` là scene khung. Cây thư mục trong `Assets/` dùng PascalCase theo quy ước project này. Tên asset dùng snake_case theo [pipeline](../docs/asset_pipeline.md).

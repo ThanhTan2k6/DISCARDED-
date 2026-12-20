@@ -1,6 +1,7 @@
 # Hướng dẫn làm việc trong DISCARDED
 
 - Đọc `README.md` và spec liên quan trong `docs/` trước khi sửa gameplay, scene hoặc nội dung.
+- Project Unity nằm trong `game/`. Giữ cùng phiên bản Editor với `game/ProjectSettings/ProjectVersion.txt`. Commit `.meta` với file hoặc thư mục Unity tương ứng.
 - Dùng `docs/vertical-slice.md`, `docs/clues.md` và `docs/production-plan.md` làm chuẩn triển khai cho lát cắt hiện tại. Khi quyết định một thay đổi thiết kế, cập nhật spec liên quan trong cùng thay đổi.
 - Giữ cảnh mở đầu chơi được từ buồng ấp đến terminal. Cái chết phải để lại xác có tác dụng vật lý và sinh clone mới trong cùng scene.
 - Đưa hướng dẫn và thông tin vào đạo cụ, terminal, ánh sáng và âm thanh trong thế giới game. Giữ câu đố chính giải được bằng các tín hiệu thị giác.
