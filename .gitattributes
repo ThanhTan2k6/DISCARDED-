@@ -5,6 +5,8 @@ docs/baseline.md whitespace=-blank-at-eol
 *.meta text eol=lf
 *.unity text eol=lf
 *.asset text eol=lf
+# Unity serializes empty TagManager layer slots as a dash followed by a space.
+game/ProjectSettings/TagManager.asset whitespace=-blank-at-eol
 *.mat text eol=lf
 # Source and imported art, textures, audio, and video
 *.glb filter=lfs diff=lfs merge=lfs -text
