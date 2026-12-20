@@ -4,10 +4,13 @@ Puzzle-platformer 2.5D/3D kết hợp trinh thám vũ trụ. Clone #409 tỉnh d
 
 ## Mở project
 
-Clone nhánh `dev`, mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**, rồi mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity`. Scene và script hiện ở dạng scaffold Phase 0.
+Sau khi Phase 0 vào `dev`, clone bằng Git có Git LFS. Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**, rồi mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity`. Scene và script hiện ở dạng scaffold Phase 0.
 
 ```powershell
+git lfs install
 git clone --branch dev https://github.com/ThanhTan2k6/DISCARDED-.git
+Set-Location DISCARDED-
+git lfs pull
 ```
 
 ## Cấu trúc
@@ -24,4 +27,6 @@ git clone --branch dev https://github.com/ThanhTan2k6/DISCARDED-.git
 
 ## Git
 
-Làm trên `dev`. Chỉ merge vào `main` sau khi xác nhận project mở được trong Unity. Xem [cách dùng nhánh và merge](CONTRIBUTING.md).
+`dev` ghép code và art. Tách `feat/*` cho gameplay, `art/*` cho asset hoặc màn, `fix/*` cho sửa lỗi. `main` giữ bản ổn định. Chỉ merge scaffold vào `main` sau khi xác nhận project mở được trong Unity. Xem [cách dùng nhánh và merge](CONTRIBUTING.md).
+
+Gameplay và Art dựng thử trong [scene riêng ở `Scenes/Test/`](game/Assets/Scenes/Test/README.md). Khi cần ghép vào scene chung, thống nhất một người lưu scene đó. Commit các file `.meta` cùng asset để giữ liên kết Unity.

@@ -3,6 +3,7 @@
 ## Nguồn, đơn vị và trục
 
 - Giữ file chỉnh sửa từ Blender/Astra 6.3 trong `assets/source/`. Đưa kết quả xuất vào đúng nhóm trong `game/Assets/Models/`. Đặt texture dùng chung trong `game/Assets/Textures/` và material Unity trong `game/Assets/Materials/`.
+- Giữ phần mở rộng lowercase. Git LFS quản lý `.glb`, `.fbx`, `.blend`, `.png`, `.tga`, `.exr`, `.hdr`, `.psd`, `.wav`, `.ogg`, `.mp3` và `.mp4`. Chạy `git lfs ls-files` sau khi stage lô asset để xác nhận các file đã qua LFS.
 - Blender dùng Metric, Unit Scale **1.0**, **1 unit = 1 m**. Unity dùng **1 unit = 1 m** cho mục đích dựng màn. Kiểm tra bằng khối 1 m sau khi import. Đặt pivot theo vị trí lắp ráp. Với mesh tĩnh, apply rotation/scale trước khi xuất. Với asset đã rig, kiểm tra skin và animation sau mọi thay đổi transform.
 - Quy ước trong Unity là **+Y lên**, **+Z hướng trước của model**, mặt phẳng gameplay là **X–Y**. Thay đổi lane theo Z chỉ tại điểm chuyển chiều sâu được thiết kế sẵn. Kiểm tra một mẫu có dấu hướng trước khi xuất hàng loạt.
 
