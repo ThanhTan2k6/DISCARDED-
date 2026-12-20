@@ -1,0 +1,5 @@
+* text=auto
+*.md text eol=lf
+*.blend binary
+*.glb binary
+*.fbx binary

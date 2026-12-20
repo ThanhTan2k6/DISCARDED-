@@ -1,0 +1,11 @@
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Generated builds and temporary exports
+/builds/
+/game/builds/
+/exports/
+*.blend[1-9]
