@@ -2,7 +2,13 @@
 .DS_Store
 Thumbs.db
 .idea/
+.vscode/
+.vs/
 *.swp
+*.suo
+*.userprefs
+*.tmp
+*.log
 
 # Generated builds and temporary exports
 /builds/
@@ -20,8 +26,6 @@ Thumbs.db
 /game/[Uu]ser[Ss]ettings/
 /game/[Mm]emoryCaptures/
 /game/[Rr]ecordings/
-/game/.vs/
-/game/.idea/
 /game/*.csproj
 /game/*.sln
 /game/*.slnx
@@ -36,4 +40,3 @@ Thumbs.db
 /game/*.aab
 /game/*.unitypackage
 /game/*.app
-/game/*.log

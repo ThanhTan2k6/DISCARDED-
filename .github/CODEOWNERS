@@ -1,0 +1,9 @@
+# Bỏ dấu # ở các dòng quy tắc sau khi thay username và cấp quyền Write.
+# Thứ tự quan trọng: Scripts ghi đè quy tắc Assets phía trên.
+
+# Art / Level Design
+# /assets/ @ART_USERNAME
+# /game/Assets/ @ART_USERNAME
+
+# Gameplay / Integration
+# /game/Assets/Scripts/ @GAMEPLAY_USERNAME
