@@ -2,30 +2,12 @@
 
 Puzzle-platformer 2.5D/3D kết hợp trinh thám vũ trụ. Clone #409 tỉnh dậy trên Vanguard-07. Xác các clone đã chết ở lại trong môi trường và trở thành một phần lời giải.
 
-## Mở trên máy thứ hai
+## Mở project
 
-1. Clone repo khi hai nhánh đã được đưa lên GitHub. Dùng nhánh `dev` để phát triển.
-2. Cài **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)** trong Unity Hub. Chọn **Add project from disk** và trỏ vào thư mục `game/`.
-3. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm **Play**. Đây là scene kiểm tra scaffold, có root `VerticalSlice`. Các script đang ở dạng skeleton Phase 0.
+Clone nhánh `dev`, mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**, rồi mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity`. Scene và script hiện ở dạng scaffold Phase 0.
 
 ```powershell
-git clone https://github.com/ThanhTan2k6/DISCARDED-.git
-Set-Location DISCARDED-
-git switch dev
-```
-
-Kiểm tra import và biên dịch từ thư mục repo bằng PowerShell. Sửa đường dẫn Editor theo máy.
-
-```powershell
-$unity = 'C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Unity.exe'
-$log = Join-Path ([IO.Path]::GetTempPath()) 'discarded-unity.log'
-$check = Start-Process -FilePath $unity -ArgumentList @(
-    '-batchmode', '-nographics', '-quit',
-    '-projectPath', ('"' + (Resolve-Path .\game).Path + '"'),
-    '-logFile', ('"' + $log + '"')
-) -WindowStyle Hidden -Wait -PassThru
-$check.ExitCode
-Get-Content -LiteralPath $log -Tail 30
+git clone --branch dev https://github.com/ThanhTan2k6/DISCARDED-.git
 ```
 
 ## Cấu trúc
@@ -42,4 +24,4 @@ Get-Content -LiteralPath $log -Tail 30
 
 ## Git
 
-`main` giữ bản đã duyệt. `dev` dùng để tích hợp. Tạo `feat/*` hoặc `art/*` từ `dev`, squash merge PR về `dev`, rồi merge PR `dev → main` bằng merge commit sau khi kiểm thử. Xem [lệnh Git, xử lý conflict và quy tắc review](CONTRIBUTING.md).
+Làm trên `dev`. Chỉ merge vào `main` sau khi xác nhận project mở được trong Unity. Xem [cách dùng nhánh và merge](CONTRIBUTING.md).

@@ -1,6 +1,6 @@
 # Các phase sản xuất cho hai người
 
-Phân công theo vai trò mặc định. Một người phụ trách **Gameplay & tích hợp**, một người phụ trách **Art & thiết kế màn**. Cả hai cùng chơi thử và review vào cuối mỗi phase. Chỉ sang phase kế tiếp khi đạt đầu ra trong bảng.
+Một người phụ trách **Gameplay & tích hợp**, một người phụ trách **Art & thiết kế màn**. Hai người cùng chơi thử để kiểm tra các mốc của lát cắt.
 
 | Phase | Gameplay & tích hợp | Art & thiết kế màn | Đầu ra |
 | --- | --- | --- | --- |
