@@ -11,6 +11,10 @@
 | Cửa mất điện | Phiếu bảo trì minh họa pin ở ngực clone và ổ nguồn cửa. Người chơi rút pin từ xác tiền nhiệm đặt cạnh bảng điện, rồi lắp vào ổ để mở cửa. |
 | Phòng quan sát | Cửa kính cho thấy các kén trôi trong quỹ đạo. Terminal phát hologram gợi ý chúng đã bị thải bỏ. Đây là điểm kết thúc slice. |
 
+## Cốt truyện mở đầu
+
+GDD là bản nháp cho tuyến truyện toàn game. Trong lát cắt này, đề cương cần xác định vì sao #409 đi tiếp từ buồng ấp, người chơi hiểu gì khi thấy clone tiền nhiệm, và cụm kén cùng hologram hé lộ điều gì. Chốt các chi tiết này trước khi hoàn thiện nội dung đạo cụ và terminal. Các bí mật lớn, diễn biến những chương sau và kết thúc được phát triển riêng trong GDD.
+
 ## Luật triển khai
 
 - Điều khiển 2.5D trên một mặt phẳng, có đi/chạy, nhảy và tương tác theo ngữ cảnh. Camera bám nhân vật và cho thấy vị trí bẫy cùng lối thoát.
