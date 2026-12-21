@@ -40,11 +40,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 6c7804e8431e944449521e9401b6b457, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 6c7804e8431e944449521e9401b6b457, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -66,9 +66,9 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _GlossMapScale: 1
-    - _Glossiness: 0.32
+    - _Glossiness: 0.38
     - _GlossyReflections: 1
-    - _Metallic: 0.1
+    - _Metallic: 0.08
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
@@ -78,7 +78,7 @@ Material:
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:
-    - _Color: {r: 0.3019608, g: 0.7176471, b: 0.93333334, a: 1}
-    - _EmissionColor: {r: 0.055660184, g: 0.35514867, b: 0.64124453, a: 0.75}
+    - _Color: {r: 0.8235294, g: 0.8980392, b: 0.94509804, a: 1}
+    - _EmissionColor: {r: 0.07733757, g: 0.09402455, b: 0.10555468, a: 0.12}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

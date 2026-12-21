@@ -1,10 +1,10 @@
 # DISCARDED
 
-Puzzle-platformer 2.5D/3D kết hợp trinh thám vũ trụ. Clone #409 tỉnh dậy trên Vanguard-07. Xác các clone đã chết ở lại trong môi trường và trở thành một phần lời giải.
+Game trinh thám và giải đố 3D góc nhìn thứ nhất. Clone #409 tỉnh dậy trên Vanguard-07. Xác các clone đã chết ở lại trong môi trường và trở thành một phần lời giải.
 
 ## Mở project
 
-Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm Play. Dùng **A/D** hoặc **←/→** để đi, **Space** để nhảy, **E** để tương tác và **R** để chơi lại. Bản mở đầu hiện nằm trên nhánh `feat/vertical-slice-opening`.
+Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm Play. Dùng **WASD** để đi, **chuột** để nhìn, **Space** để nhảy, **E** khi nhìn vào vật tương tác và **R** để chơi lại. **Esc** thoát xem manh mối hoặc thả chuột. Bản mở đầu hiện nằm trên nhánh `feat/vertical-slice-opening`.
 
 ```powershell
 git lfs install

@@ -11,14 +11,9 @@ namespace Discarded.Core
         [SerializeField] private BlastDoor door;
         [SerializeField] private EnergyCoreSocket core;
         [SerializeField] private HologramTerminal terminal;
-        [SerializeField] private Transform hazardStart;
-        [SerializeField] private Transform hazardFocus;
+        [SerializeField] private Collider hazard;
         [SerializeField] private Transform jaws;
         [SerializeField] private Collider gate;
-        [SerializeField] private Transform cluePoint;
-        [SerializeField] private Transform terminalPoint;
-        [SerializeField] private Transform cameraMinimum;
-        [SerializeField] private Transform cameraMaximum;
         [SerializeField] private Camera view;
         [SerializeField] private Light hazardLamp;
         [SerializeField] private Light socketLamp;
@@ -26,16 +21,18 @@ namespace Discarded.Core
         [SerializeField] private AudioClip pressImpact;
         [SerializeField] private AudioClip doorRelease;
         [SerializeField] private AudioClip archiveTone;
+        [SerializeField, Min(.1f)] private float interactionRange = 2.2f;
+        [SerializeField, Min(.1f)] private float mouseSensitivity = 2.1f;
         [SerializeField] private Color alarm = new Color(1f, .28f, .07f);
         [SerializeField] private Color safe = new Color(.12f, .85f, .76f);
 
         private Vector3 jawRest;
-        private Vector3 cameraOffset;
-        private float initialLens;
+        private float defaultFov;
         private float clock;
+        private Transform inspected;
 
         public bool ManualInput { get; set; }
-        public bool Inspecting { get; private set; }
+        public bool Inspecting => inspected != null;
         public CloneSpawner Spawner => spawner;
         public BlastDoor Door => door;
         public EnergyCoreSocket Core => core;
@@ -44,13 +41,18 @@ namespace Discarded.Core
         private void Awake()
         {
             jawRest = jaws.localPosition;
-            cameraOffset = view.transform.position - spawner.Clone.transform.position;
-            initialLens = view.orthographicSize;
+            defaultFov = view.fieldOfView;
         }
 
         private void Start()
         {
             ResetOpening();
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+
+        private void OnDisable()
+        {
+            Cursor.lockState = CursorLockMode.None;
         }
 
         private void Update()
@@ -58,17 +60,28 @@ namespace Discarded.Core
             if (ManualInput)
                 return;
             if (Input.GetKeyDown(KeyCode.R))
-            {
                 ResetOpening();
-                return;
+
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                if (Inspecting)
+                    inspected = null;
+                else
+                    Cursor.lockState = CursorLockMode.None;
             }
-            float left = Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f;
-            float right = Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1f : 0f;
-            bool use = Input.GetKeyDown(KeyCode.E) || (Inspecting && Input.GetKeyDown(KeyCode.Escape));
-            Step(Time.deltaTime, right - left, Input.GetKeyDown(KeyCode.Space), use);
+            bool clicked = Input.GetMouseButtonDown(0);
+            if (clicked && Cursor.lockState != CursorLockMode.Locked)
+                Cursor.lockState = CursorLockMode.Locked;
+
+            bool locked = Cursor.lockState == CursorLockMode.Locked;
+            var move = locked ? new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")) : Vector2.zero;
+            var look = locked
+                ? new Vector2(Input.GetAxisRaw("Mouse X"), -Input.GetAxisRaw("Mouse Y")) * mouseSensitivity
+                : Vector2.zero;
+            Step(Time.deltaTime, move, look, locked && Input.GetKeyDown(KeyCode.Space), locked && Input.GetKeyDown(KeyCode.E));
         }
 
-        public void Step(float seconds, float horizontal, bool jump, bool use)
+        public void Step(float seconds, Vector2 move, Vector2 look, bool jump, bool use)
         {
             clock += seconds;
             spawner.Advance(seconds);
@@ -79,9 +92,14 @@ namespace Discarded.Core
             {
                 if (!Inspecting)
                 {
-                    spawner.Clone.Move(horizontal, jump, seconds);
-                    if (spawner.Sacrifices == 0 && spawner.Clone.transform.position.x >= hazardStart.position.x && spawner.Sacrifice())
-                        openingAudio.PlayOneShot(pressImpact);
+                    spawner.Clone.Look(look);
+                    spawner.Clone.Move(move, jump, seconds);
+                    if (spawner.Sacrifices == 0 && hazard.bounds.Contains(spawner.Clone.Eye.position))
+                    {
+                        FollowEye();
+                        if (spawner.Sacrifice())
+                            openingAudio.PlayOneShot(pressImpact);
+                    }
                 }
 
                 if (use && !spawner.Recovering)
@@ -93,13 +111,14 @@ namespace Discarded.Core
             gate.enabled = !jammed;
             hazardLamp.color = jammed ? safe : alarm;
             socketLamp.color = core.State == EnergyCoreSocket.ChargeState.Installed ? safe : alarm;
-            UpdateCamera(seconds, false);
+            if (!spawner.Recovering)
+                FollowEye();
         }
 
         public void ResetOpening()
         {
             clock = 0;
-            Inspecting = false;
+            inspected = null;
             openingAudio.Stop();
             openingAudio.Play();
             spawner.ResetCycle();
@@ -110,50 +129,49 @@ namespace Discarded.Core
             jaws.localPosition = jawRest;
             hazardLamp.color = alarm;
             socketLamp.color = alarm;
-            UpdateCamera(0, true);
+            FollowEye();
         }
 
         private void Interact()
         {
             if (Inspecting)
             {
-                Inspecting = false;
+                inspected = null;
                 return;
             }
 
-            var actor = spawner.Clone.transform.position;
-            if (Near(actor, terminalPoint))
-            {
-                terminal.Replay();
-                openingAudio.PlayOneShot(archiveTone);
-            }
-            else if (Near(actor, core.InstallPoint))
-            {
-                if (core.Install())
-                    openingAudio.PlayOneShot(doorRelease);
-            }
-            else if (Near(actor, core.PickupPoint) && core.Take())
+            var eye = spawner.Clone.Eye;
+            if (!Physics.Raycast(eye.position, eye.forward, out var hit, interactionRange,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
                 return;
-            else if (Near(actor, cluePoint))
-                Inspecting = true;
+            if (!hit.collider.TryGetComponent<OpeningInteractable>(out var target))
+                return;
+
+            switch (target.Kind)
+            {
+                case OpeningInteractable.Action.Inspect:
+                    inspected = target.transform;
+                    break;
+                case OpeningInteractable.Action.TakeCore:
+                    core.Take();
+                    break;
+                case OpeningInteractable.Action.InstallCore:
+                    if (core.Install())
+                        openingAudio.PlayOneShot(doorRelease);
+                    break;
+                case OpeningInteractable.Action.ReadArchive:
+                    terminal.Replay();
+                    openingAudio.PlayOneShot(archiveTone);
+                    break;
+            }
         }
 
-        private static bool Near(Vector3 actor, Transform point)
+        private void FollowEye()
         {
-            return Mathf.Abs(actor.x - point.position.x) <= .94f &&
-                   Mathf.Abs(actor.y - point.position.y) <= 1.7f;
-        }
-
-        private void UpdateCamera(float seconds, bool snap)
-        {
-            var focus = Inspecting ? cluePoint : spawner.Recovering ? hazardFocus : spawner.Clone.transform;
-            var target = focus.position + cameraOffset;
-            target.x = Inspecting ? cluePoint.position.x : Mathf.Clamp(target.x, cameraMinimum.position.x, cameraMaximum.position.x);
-            target.y = Inspecting ? cluePoint.position.y + 1.62f : cameraOffset.y;
-            float lens = Inspecting ? 1.05f : initialLens;
-            float blend = snap ? 1f : 1f - Mathf.Exp(-6f * seconds);
-            view.transform.position = Vector3.Lerp(view.transform.position, target, blend);
-            view.orthographicSize = Mathf.Lerp(view.orthographicSize, lens, blend);
+            var eye = spawner.Clone.Eye;
+            view.transform.SetPositionAndRotation(eye.position,
+                Inspecting ? Quaternion.LookRotation(inspected.position - eye.position, Vector3.up) : eye.rotation);
+            view.fieldOfView = Inspecting ? 43f : defaultFov;
         }
     }
 }
