@@ -1,5 +1,7 @@
 # Pipeline asset 3D
 
+[Bộ asset mẫu Vanguard-07](../assets/source/vanguard07/README.md) có file Blender, ảnh render và thông số lắp module để đối chiếu khi dựng asset mới.
+
 ## Nguồn, đơn vị và trục
 
 - Giữ file chỉnh sửa từ Blender/Astra 6.3 trong `assets/source/`. Đưa kết quả xuất vào đúng nhóm trong `game/Assets/Models/`. Đặt texture dùng chung trong `game/Assets/Textures/` và material Unity trong `game/Assets/Materials/`.
