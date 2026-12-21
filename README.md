@@ -4,7 +4,7 @@ Puzzle-platformer 2.5D/3D kết hợp trinh thám vũ trụ. Clone #409 tỉnh d
 
 ## Mở project
 
-Sau khi Phase 0 vào `dev`, clone bằng Git có Git LFS. Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**, rồi mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity`. Scene và script hiện ở dạng scaffold Phase 0.
+Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm Play. Dùng **A/D** hoặc **←/→** để đi, **Space** để nhảy, **E** để tương tác và **R** để chơi lại. Bản mở đầu hiện nằm trên nhánh `feat/vertical-slice-opening`.
 
 ```powershell
 git lfs install
@@ -24,6 +24,8 @@ git lfs pull
 
 - [GDD trong repo](docs/baseline.md) · [Google Docs gốc](https://docs.google.com/document/d/1vWsWxXD490iaQ9hZpghjD7VdCZ34X4hd3x707LqpkuU/edit?tab=t.0)
 - [Pipeline asset](docs/asset_pipeline.md) · [Spec lát cắt](docs/vertical-slice.md) · [Manh mối](docs/clues.md) · [Các phase](docs/production-plan.md)
+- [Vanguard-07, du hành và khám phá hành tinh](docs/space-exploration.md)
+- [Trailer lát cắt mở đầu](docs/previews/vanguard07/opening-trailer.mp4)
 
 ## Git
 

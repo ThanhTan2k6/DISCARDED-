@@ -2,19 +2,25 @@
 
 **Đích bàn giao** là một bản chơi được từ buồng ấp đến terminal trên Vanguard-07, với một tuyến chơi, một buồng hồi sinh và một lần hy sinh bắt buộc. Mục tiêu thời lượng tính theo lượt chơi đầu chưa biết lời giải.
 
+## Cốt truyện của đoạn mở đầu
+
+Clone #409 tỉnh dậy trong khoang hồi sinh của Vanguard-07. Tiếng máy chạy và cửa cách ly mất điện cho thấy con tàu vẫn còn hoạt động từng phần. Dọc đường có một người mặc cùng bộ đồ, và cái chết ở máy dập xác nhận rằng buồng ấp có thể tạo ra một clone mới trong khi thi thể trước vẫn còn đó. Mục tiêu trước mắt là cấp điện cho cửa phòng quan sát để tìm hiểu tình trạng của tàu.
+
+Phiếu bảo trì minh họa lõi pin ngực và ổ nguồn bằng cùng một hình. Tại phòng quan sát, bản ghi phóng kén hiện trên terminal cho người chơi đối chiếu với các kén đang trôi bên ngoài. Đây là manh mối đầu tiên rằng các clone đã bị đưa ra khỏi tàu. Lý do vì sao và cú twist toàn game vẫn thuộc bản nháp cốt truyện.
+
 ## Tuyến chơi
 
 | Nhịp | Hành động và phản hồi |
 | --- | --- |
 | Buồng ấp và hành lang | Clone tỉnh dậy, học di chuyển qua một chướng ngại thấp, rồi thấy một xác mặc cùng bộ đồ. |
-| Máy dập | Máy dập giết clone đầu. Xác chuyển sang ragdoll rồi giữ máy ở trạng thái an toàn. Buồng ấp sinh clone mới trong cùng scene. Tiếng máy khựng và khe mở cho thấy đường đã thông. |
+| Máy dập | Máy dập giết clone đầu. Xác nằm ở vị trí chèn máy. Buồng ấp sinh clone mới trong cùng scene. Tay dập dừng, đèn đổi màu và khe mở báo đường đã thông. |
 | Cửa mất điện | Phiếu bảo trì minh họa pin ở ngực clone và ổ nguồn cửa. Người chơi rút pin từ xác tiền nhiệm đặt cạnh bảng điện, rồi lắp vào ổ để mở cửa. |
 | Phòng quan sát | Cửa kính cho thấy các kén trôi trong quỹ đạo. Terminal phát hologram gợi ý chúng đã bị thải bỏ. Đây là điểm kết thúc slice. |
 
 ## Luật triển khai
 
 - Điều khiển 2.5D trên một mặt phẳng, có đi/chạy, nhảy và tương tác theo ngữ cảnh. Camera bám nhân vật và cho thấy vị trí bẫy cùng lối thoát.
-- Máy dập ghi nhận cái chết đúng một lần, cố định collider xác ở vị trí chèn khi ragdoll ổn định và sinh đúng một clone mới. Ca đi chậm, chạy và nhảy vào bẫy phải mở cùng một lối. Giữ xác và trạng thái bẫy xuyên qua hồi sinh.
+- Máy dập ghi nhận cái chết đúng một lần và sinh đúng một clone mới. Bản prototype dùng tư thế xác và collider cố định để thử độ rõ của câu đố. Ragdoll được tích hợp sau khi thông số bẫy và rig nhân vật ổn định. Đi hay nhảy vào bẫy đều mở cùng một lối. Xác và trạng thái bẫy được giữ xuyên qua hồi sinh.
 - Pin đi theo một chiều `trên xác → người chơi mang → ổ nguồn`. Tương tác lại không nhân đôi pin hoặc chạy lại hoạt ảnh cửa. Tài liệu, xác và ổ nguồn đều tiếp cận được khi người chơi quay lại.
 - Buồng ấp có lượt hồi sinh lặp lại trong slice. Thao tác chơi lại đưa cả scene về trạng thái ban đầu. Chốt collider, logic hồi sinh và camera trước khi hoàn thiện art.
 - Asset cần cho slice gồm clone dùng chung rig, buồng ấp, sàn/vách công nghiệp, máy dập, xác nền, pin, cửa, phiếu bảo trì, cửa kính/cụm kén và terminal. Dùng lại module giữa các khoang.
@@ -22,6 +28,8 @@
 ## Phạm vi về sau
 
 Radar, du hành, sửa tàu nhiều module, Kepler-B, Archive, hai ending, nhiều buồng ấp, sinh khối hữu hạn, leo xác tự do, điều tra phân nhánh và bảng Clue Graph nằm trong lộ trình sau slice. Bảng câu đố sửa tàu trong baseline thuộc Chương 1 mở rộng.
+
+Xem [thiết kế Vanguard-07 và khám phá các điểm đến](space-exploration.md) cho vòng lặp sau lát cắt.
 
 ## Nghiệm thu
 
