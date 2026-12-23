@@ -29,14 +29,14 @@ Nhân vật chính là **Clone \#409**, thức tỉnh sớm hơn dự kiến do 
 
 ## **2.3 Hành trình 3 Chương chi tiết**
 
-* **Chương 1 — Trạm Phế Thải Quỹ Đạo (The Orbital Dump):** Clone \#409 hồi sinh trên Vanguard-07 trong tình trạng hỏng động cơ, mất nguồn radar và bảng điện tê liệt. Người chơi giải mã các mạch cầu chì cháy, hy sinh bản sao để nối thông dòng điện cao áp, rút lõi pin từ xác clone thế hệ trước, phục hồi Radar tầm trung và bắt được 2 dải tín hiệu lạ từ Kepler-B và Mặt Trăng Băng.  
+* **Chương 1 — Trạm Phế Thải Quỹ Đạo (The Orbital Dump):** Clone \#409 hồi sinh trên Vanguard-07 trong tình trạng hỏng động cơ, mất nguồn radar và bảng điện tê liệt. #410 dùng pin của #409 để tới phòng quan sát và kiểm tra lệnh phóng kén. Sau đoạn mở đầu, người chơi khôi phục radar để tìm tín hiệu từ Kepler-B và Mặt Trăng Băng.
 * **Chương 2 — Hành Tinh Muối Trắng (The Salt Crust / Kepler-B):** Bề mặt sa mạc muối chói lòa với bão muối cản trở tầm nhìn. Sử dụng radar cầm tay định vị các trụ cộng hưởng sóng âm và xác tàu mẹ di cư bị vùi lấp. Giải mã dao động tần số âm thanh từ cuộn băng ghi âm vỡ nát để mở buồng động cơ, thu hồi **Cuộn cảm Bước nhảy (Warp Coil)** và phát hiện nhật ký hoa tiêu xác nhận mọi con tàu rời Trái Đất đều bị chuyển hướng quay ngược trở lại.  
 * **Chương 3 — Hầm Lưu Trữ Ký Ức (The Archive / Mặt Trăng Băng):** Cụm kiến trúc bê tông khối Brutalist đông cứng trong băng tuyết vũ trụ. Người chơi giải tổ hợp mã 3 lớp gồm: Ký hiệu hình học cổ, Tần số cộng hưởng 432.5 MHz và Tọa độ tinh vân đối chiếu từ xác các kén ấp để thâm nhập lõi siêu máy chủ. Hologram tối cao phát lại cuộc họp cuối cùng của Hội đồng Nhân loại, xác nhận vòng lặp vô tận được lập trình như một lời thú tội tự động.
 
 ## **2.4 Kết thúc phân nhánh (Multiple Endings)**
 
 * **Ending A — Tái tạo vòng lặp (Reset Protocol):** Người chơi lựa chọn tuân thủ thuật toán, cắm Lõi dữ liệu vào buồng ấp của trạm trung tâm để reset hệ thống. Một chu kỳ clone mới lại bắt đầu rơi ra từ trạm phế thải với niềm tin mơ hồ về EDEN-09.  
-* **Ending B — Phá vỡ vòng lặp (Uncharted Flight):** Clone \#409 ngắt cáp kết nối máy chủ, ghi đè mã chỉ huy lên tàu Vanguard-07, tải toàn bộ ký ức lưu trữ của nền văn minh loài người lên tàu và kích hoạt động cơ Warp bay thẳng vào khoảng tối vô định của vũ trụ — tự định đoạt số phận của thế hệ nhân bản.
+* **Ending B — Phá vỡ vòng lặp (Uncharted Flight):** Clone đang sống ngắt cáp kết nối máy chủ, ghi đè mã chỉ huy lên tàu Vanguard-07, tải toàn bộ ký ức lưu trữ của nền văn minh loài người lên tàu và kích hoạt động cơ Warp bay thẳng vào khoảng tối vô định của vũ trụ — tự định đoạt số phận của thế hệ nhân bản.
 
 ## **2.5 Thủ pháp Environmental Storytelling**
 
@@ -74,43 +74,18 @@ Mỗi cái chết không dẫn đến màn hình "Game Over" hay tải lại mà
 
 # **4\. Thiết kế màn chơi & Câu đố (Level Design & Puzzles — Chương 1 / Vertical Slice)**
 
-Màn mở đầu được thiết kế theo cấu trúc nhịp điệu tự nhiên (3–5 phút), dẫn dắt người chơi nắm bắt toàn bộ luật chơi hoàn toàn thông qua bố cục không gian và thị giác không cần chữ viết:
+Tuyến MVP góc nhìn thứ nhất trên Vanguard-07 đang neo tại trạm phế thải, từ buồng ấp qua nhánh nguồn 07 đến phòng quan sát. Xem [kịch bản và các lối đi](vertical-slice.md). Các mô tả 2.5D là hướng thiết kế cũ.
 
-```
-[Khoang phế thải] ──> [Bẫy ép đầu tiên] ──> [Phòng máy ngắt điện] ──> [Terminal Hologram]
- (Nhận diện bản thể)    (Cơ chế Clone Sacrifice)    (Khai thác pin xác chết)    (Mở khóa lịch sử)
-```
-
-## **Bước 1: Nhận diện bản thể (Giai đoạn quan sát)**
-
-* Nhân vật rơi ra từ một buồng thả phế phẩm trên trạm quỹ đạo hoang tàn.  
-* Đi về bên phải khoảng 10 mét, người chơi bắt gặp một xác chết mặc bộ đồ bảo hộ giống hệt mình đang kẹt trong một khe thép. Camera tự động lia chậm lại để tạo cảm giác bất an và nhận thức về thân phận.
-
-## **Bước 2: Dạy cơ chế Clone Sacrifice (Thử nghiệm & Sai số)**
-
-* Người chơi gặp một hố chông/máy dập công nghiệp chắn ngang đường với một công tắc áp lực ở phía đối diện.  
-* Nhân vật không thể nhảy qua do khoảng cách quá xa. Người chơi buộc phải bước vào bẫy hoặc rơi xuống hố.  
-* Nhân vật tử nạn. Máy quay giữ nguyên tiêu cự tại vị trí chết; buồng xả clone phía sau kích hoạt ngay lập tức.  
-* Người chơi điều khiển clone mới bước tới, thấy xác cũ đang lấp đầy rãnh chông hoặc chèn cứng lưỡi máy dập, tạo thành lối đi an toàn để bước qua.
-
-## **Bước 3: Nâng cao tương tác (Rút lõi năng lượng)**
-
-* Đến một cửa cách ly hạng nặng bị mất điện hoàn toàn.  
-* Một xác clone tiền nhiệm đã chết do sốc điện nằm cạnh bảng mạch hở. Người chơi tiếp cận, thực hiện thao tác tương tác (E / Square) để rút lõi pin phát sáng từ ngực của xác chết cũ và cắm vào ổ nguồn cửa để mở lối đi.
-
-## **Bước 4: Cao trào & Hé lộ ký ức (Narrative Climax)**
-
-* Lối đi dẫn vào một gian phòng kính nhìn thẳng ra khoảng không vũ trụ, nơi có hàng ngàn buồng kén trôi nổi không định hướng.  
-* Kích hoạt đài Terminal trung tâm: Một mô hình Hologram 3D xanh lam hiện lên thể hiện hình ảnh Trái Đất bị bỏ lại phía sau và hạm đội di cư đã rời đi từ lâu, xác nhận thân phận rác thải của người chơi.
+Cảnh cuối cho thấy các kén đã bị phóng tự động và #409 cũng nằm trong danh sách. Bí mật về EDEN-09 dành cho Archive.
 
 ## **Bảng thiết kế câu đố giải mã & Sửa tàu chi tiết (Chương 1 — Vertical Slice)**
 
 | Hệ thống hỏng / Cửa khóa | Vị trí | Manh mối & Nguồn dữ liệu | Cơ chế giải mã | Phần thưởng / Mở khóa |
 | :---- | :---- | :---- | :---- | :---- |
-| **Lõi năng lượng phụ (Auxiliary Core)** | Khoang kỹ thuật tàu Vanguard-07 | Đèn đỏ nhấp nháy 3 nhịp; vết cháy xém dẫn ra cửa rác khoang số 3\. | Hy sinh 1 bản sao lao vào buồng phóng hồ quang điện hở để hạ cầu dao quá tải; clone kế tiếp rút lõi pin nguyên vẹn từ ngực xác clone cũ cắm vào hốc socket tàu. | Khôi phục lưới điện sơ cấp; mở khóa Bàn Radar và hệ thống đèn cabin. |
+| **Nguồn phụ** | Nhánh 07 và phòng quan sát | Cảnh báo hồ quang, phiếu pin và ổ nguồn | Lấy pin #409 sau khi mạch ngắt | Mở cửa phòng quan sát. Nguồn radar cần sửa riêng. |
 | **Bảng mạch Radar (Mid-Range Radar)** | Tháp ăng-ten ngoài thân tàu | Ký hiệu sơ đồ đấu dây mờ trên vách thép; xác clone thợ điện \#382 ôm hộp cầu chì. | Xếp 3 xác clone làm bệ thang vượt qua luồng khí xả động cơ; tháo chip vi mạch từ tay clone \#382 và xoay đúng khớp chốt 4 cực vào khe cắm ăng-ten. | Mở rộng tầm quét radar trong bán kính 100 AU; phát hiện tọa độ Kepler-B. |
 | **Bộ giải mã tín hiệu (Signal Decoder — 432.5 MHz)** | Bàn điều khiển liên lạc buồng lái | Tiếng rít vô tuyến chập chờn; vạch sóng dao động trên màn hình CRT cũ. | Xoay núm tần số về mốc **432.5 MHz** và căn chỉnh biên độ sóng triệt tiêu tạp âm, đối chiếu với chuỗi mã Morse từ ngọn hải đăng vũ trụ. | Mở khóa đoạn ghi âm hộp đen tàu Vanguard và tọa độ bãi đáp Hành tinh Muối. |
-| **Cửa khoang chứa Warp Coil** | Phòng bảo quản động lực đuôi tàu | Dòng chữ cảnh báo áp suất; 2 công tắc áp lực cách xa nhau 6 mét. | Đặt xác clone cũ nằm đè lên công tắc số 1, người chơi đứng lên công tắc số 2 trong vòng 3 giây để cân bằng áp suất mở cửa thép. | Tiếp cận khe gắn Warp Coil chuẩn bị cho bước nhảy sang Chương 2\. |
+| **Cửa khoang chứa Warp Coil** | Phòng bảo quản động lực đuôi tàu | Dòng chữ cảnh báo áp suất; 2 công tắc áp lực cách xa nhau 6 mét. | Đặt xác clone cũ nằm đè lên công tắc số 1, người chơi đứng lên công tắc số 2 trong vòng 3 giây để cân bằng áp suất mở cửa thép. | Tiếp cận khe gắn Warp Coil sau khi quay về từ Kepler-B, chuẩn bị bay tới Archive\. |
 
 # **5\. Hình ảnh & Danh mục 3D Assets Thống nhất (Visuals & Real Assets — Astra 6.3 / Blender)**
 
@@ -190,7 +165,7 @@ Màn mở đầu được thiết kế theo cấu trúc nhịp điệu tự nhi�
 
 # **8\. Phạm vi sản xuất lát cắt đầu tiên**
 
-Mục này chốt phạm vi triển khai cho đội hai người. Tuyến bốn nhịp ở mục 4 là lát cắt 3–5 phút. Các câu đố sửa tàu trong bảng mục 4 thuộc Chương 1 mở rộng. Lộ trình mục 7.2 áp dụng cho toàn dự án.
+Mục này chốt phạm vi triển khai cho đội hai người. Xem tuyến khám phá tầng 07 ở mục 8.2. Radar, bộ giải mã và Warp Coil thuộc phần mở rộng. Lộ trình mục 7.2 áp dụng cho toàn dự án.
 
 ## **8.1. Hệ thống manh mối trong môi trường**
 
@@ -200,21 +175,21 @@ Mục này chốt phạm vi triển khai cho đội hai người. Tuyến bốn 
 
 Giữ cách kể chuyện không thoại và không chữ hướng dẫn nổi. Chữ có thể nằm trên vật mang tin. Câu đố pin cần giải được bằng sơ đồ, hình dạng và vị trí, kể cả khi tắt tiếng hoặc không đọc chữ. Người chơi có thể suy luận và lắp pin trước khi mở phiếu. Ship Log và Clue Node Graph thuộc mốc mở rộng.
 
-## **8.2. Lát cắt chơi được trong 3–5 phút**
+## **8.2. Tuyến điều tra trên Vanguard-07**
 
-1. **Buồng ấp → hành lang:** Clone \#409 học di chuyển và nhảy, rồi bắt gặp một xác mặc cùng bộ đồ.  
-2. **Máy dập:** Clone đầu chết và để lại xác chèn máy. Buồng ấp sinh clone mới trong cùng scene. Tiếng máy khựng và khe mở cho người chơi thấy đường đã thông. Các cách tiếp cận bẫy đều phải tạo ra lối đi ổn định.  
-3. **Cửa mất điện:** Phiếu bảo trì dẫn tới lõi pin trên xác tiền nhiệm bên bảng điện. Người chơi rút pin và lắp vào ổ để mở cửa.  
+1. **Buồng ấp.** #409 thức dậy sớm, đi nhận hồ sơ ở y tế. Người chơi khám phá khu sinh hoạt, tìm dấu vết #408 ở ổ phóng, đối chiếu nhánh hồi nhà kính để mở cửa kỹ thuật.
+2. **Đường cấp nguồn 07.** #409 tử nạn do hồ quang. Mạch bảo vệ ngắt nhánh lỗi, buồng ấp sinh #410 và xác #409 còn lại trong lối đi.
+3. **Cửa mất điện.** #410 tháo pin từ giáp #409 và lắp vào ổ nguồn cửa quan sát.
 4. **Phòng quan sát:** Người chơi thấy các kén trôi ngoài cửa kính, rồi kích hoạt hologram gợi ý chúng đã bị thải bỏ. Đây là điểm kết thúc slice.
 
-Slice có một tuyến, một buồng hồi sinh có thể dùng lặp lại, một lần hy sinh bắt buộc, một câu đố pin và một điểm hé lộ. Dùng chung rig clone và bộ module thân tàu. Radar, du hành, sửa tàu nhiều module, sinh khối hữu hạn, leo xác tự do, hai biome sau và các ending thuộc các mốc tiếp theo.
+Tầng 07 có vòng khám phá và các nhánh tự chọn, chín tài liệu, một lần hy sinh, câu đố van và pin. Mô hình clone dùng tư thế tĩnh. Radar, du hành, sửa tàu nhiều module, sinh khối hữu hạn, leo xác tự do, hai biome sau và các ending thuộc các mốc tiếp theo.
 
 ## **8.3. Các phase và phân công**
 
 1. **Phase 0 — Setup:** Gameplay & tích hợp thử engine, ragdoll và import model. Art & thiết kế màn chốt quy ước Blender, tỷ lệ và xuất mẫu. Đầu ra là project mở được trên cả hai máy.  
-2. **Phase 1 — Đường chơi và clone:** Gameplay làm controller, camera, chết và hồi sinh, bẫy và collider xác. Art dựng tuyến bằng module đúng kích thước. Đầu ra là vượt máy dập ổn định.  
+2. **Phase 1 — Đường chơi và clone:** Gameplay làm controller, camera, chết và hồi sinh, bẫy và collider xác. Art dựng tuyến bằng module đúng kích thước. Đầu ra là vượt nhánh mất điện ổn định.  
 3. **Phase 2 — Pin và manh mối:** Gameplay làm tương tác, phiếu, pin, cửa, terminal và chơi lại. Art làm đạo cụ, cụm kén và hologram. Đầu ra là đi hết tuyến từ đầu đến cuối.  
 4. **Phase 3 — Hoàn thiện:** Gameplay sửa lỗi và tạo build. Art hoàn thiện asset lên hình, ánh sáng, vật liệu và âm thanh. Đầu ra là build độc lập chạy trên máy thứ hai.  
 5. **Phase 4 — Playtest và bàn giao:** Cả hai quan sát ít nhất hai người chơi mới. Ghi thời lượng, vị trí mắc và cách họ tự hiểu chuỗi xác → lối đi và phiếu → pin → cửa. Sửa lỗi chặn tiến trình và chốt build.
 
-**Nghiệm thu kỹ thuật:** Một lần chết chỉ sinh một clone và giữ nguyên xác/bẫy trong cùng scene. Pin không nhân đôi khi tương tác lại. Cửa chỉ mở sau khi lắp pin. Chơi lại khôi phục toàn bộ scene.
+**Nghiệm thu kỹ thuật:** Một lần chết chỉ sinh một clone và giữ nguyên xác và trạng thái điện trong cùng scene. Pin không nhân đôi khi tương tác lại. Cửa chỉ mở sau khi lắp pin. Chơi lại khôi phục toàn bộ scene.

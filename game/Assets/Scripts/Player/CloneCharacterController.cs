@@ -13,6 +13,7 @@ namespace Discarded.Player
         private float pitch;
 
         public Transform Eye => eye;
+        public bool Grounded => motor.isGrounded;
 
         private void Awake()
         {
@@ -31,7 +32,7 @@ namespace Discarded.Player
             if (motor.isGrounded && verticalSpeed <= 0)
                 verticalSpeed = jump ? jumpSpeed : -1f;
 
-            direction = Vector2.ClampMagnitude(direction, 1f);
+            direction = Vector2.ClampMagnitude(direction, 1.5f);
             var planar = (transform.right * direction.x + transform.forward * direction.y) * speed;
             verticalSpeed -= 13f * seconds;
             motor.Move((planar + Vector3.up * verticalSpeed) * seconds);

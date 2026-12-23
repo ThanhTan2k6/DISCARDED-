@@ -2,9 +2,13 @@
 
 Game trinh thám và giải đố 3D góc nhìn thứ nhất. Clone #409 tỉnh dậy trên Vanguard-07. Xác các clone đã chết ở lại trong môi trường và trở thành một phần lời giải.
 
+## Chương mở đầu · Người thức sau tôi
+
+Nắp buồng ấp tự mở. Đi theo đèn sàn đến y tế. Toàn bộ chữ trong game dùng tiếng Anh. Nhìn vào sổ điện tử viền cam có thẻ E để đọc. E hoặc Esc đóng tài liệu. Sơ đồ tầng đặt ở đầu hành lang bên phải sau khu y tế. [Kịch bản và bản đồ có lời giải](docs/vertical-slice.md).
+
 ## Mở project
 
-Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm Play. Dùng **WASD** để đi, **chuột** để nhìn, **Space** để nhảy, **E** khi nhìn vào vật tương tác và **R** để chơi lại. **Esc** thoát xem manh mối hoặc thả chuột. Bản mở đầu hiện nằm trên nhánh `feat/vertical-slice-opening`.
+Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm Play. Dùng **WASD** để đi, **chuột** để nhìn, **Shift** để chạy, **Space** để nhảy, **E** khi nhìn vào vật tương tác và **R** để chơi lại. **Esc** thoát xem manh mối hoặc thả chuột. Bấm chuột trái để chơi tiếp, **Q** để thoát sau khi thả chuột hoặc kích hoạt terminal. Bản mở đầu hiện nằm trên nhánh `feat/vertical-slice-opening`.
 
 ```powershell
 git lfs install
@@ -25,10 +29,14 @@ git lfs pull
 - [GDD trong repo](docs/baseline.md) · [Google Docs gốc](https://docs.google.com/document/d/1vWsWxXD490iaQ9hZpghjD7VdCZ34X4hd3x707LqpkuU/edit?tab=t.0)
 - [Pipeline asset](docs/asset_pipeline.md) · [Spec lát cắt](docs/vertical-slice.md) · [Manh mối](docs/clues.md) · [Các phase](docs/production-plan.md)
 - [Vanguard-07, du hành và khám phá hành tinh](docs/space-exploration.md)
-- [Trailer lát cắt mở đầu](docs/previews/vanguard07/opening-trailer.mp4)
+- [Trailer prototype cũ](docs/previews/vanguard07/opening-trailer.mp4)
 
 ## Git
 
 `dev` ghép code và art. Tách `feat/*` cho gameplay, `art/*` cho asset hoặc màn, `fix/*` cho sửa lỗi. `main` giữ bản ổn định. Chỉ merge scaffold vào `main` sau khi xác nhận project mở được trong Unity. Xem [cách dùng nhánh và merge](CONTRIBUTING.md).
 
 Gameplay và Art dựng thử trong [scene riêng ở `Scenes/Test/`](game/Assets/Scenes/Test/README.md). Khi cần ghép vào scene chung, thống nhất một người lưu scene đó. Commit các file `.meta` cùng asset để giữ liên kết Unity.
+
+## Jovian Sim
+
+Nhấn **N** ngay khi tỉnh dậy hoặc **E** ở radar bên phải buồng lái. Dùng **A/D** chọn, **E** quét và gửi đầu dò, **Tab** đổi tuyến, **Enter** bay. Thu ba kho rồi về Callisto. **R** trong radar đặt lại mô phỏng. **Esc** quay lại tàu. Xem [thiết kế và dữ liệu](docs/space-exploration.md).

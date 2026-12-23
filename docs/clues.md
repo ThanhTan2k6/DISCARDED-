@@ -18,3 +18,25 @@ Người chơi điều tra bằng những vật họ tìm được trong môi tr
 ## Dữ liệu
 
 Khi cần nhiều manh mối, mỗi đầu mối có ID ổn định, vật mang tin, cách tiếp cận, nội dung hoặc tín hiệu quan sát, và sự kiện/câu đố liên quan. Ví dụ `maintenance_slip`, `discarded_pods`, `disposal_hologram`. Lát cắt chỉ cần tham chiếu cục bộ trong scene. Ship Log, liên kết manh mối và trạng thái lưu qua nhiều scene thuộc phase mở rộng.
+
+## Chín tài liệu trên tầng 07
+
+| Nơi đặt | Tài liệu | Dữ kiện |
+|---|---|---|
+| Y tế, bàn trái | Early release | #408 từng nằm cùng giường B-12 |
+| Y tế, bàn phải | The blue window | Khung cửa xanh, thuyền đỏ và mẹ lặp lại giữa các lượt |
+| Đầu hành lang | Deck 07 | Hai nhánh bên phải và vòng đi bên trái |
+| Quầy bếp | Thirty-two trays | Hai người cùng tên giữa một nhà ăn trống |
+| Bàn khu ngủ | To the next one | #408 để lại chỉ dẫn tới ổ số bốn |
+| Thoát hiểm | Who launched them? | Kén rời tàu khi chốt tay còn niêm sáp |
+| Nhà kính | Water below deck | Dấu ba vạch chỉ nhánh hồi |
+| Cạnh van | Containment order | Nước đã vào tủ điện. Pin giáp mở cửa buồng lái |
+| Buồng lái | The empty chair | Kepler-B, ghế trống và quyền điều khiển tự động |
+
+Mỗi ShipRecord trỏ đến một hình minh họa riêng. Sổ điện tử mở thành hai trang. Bên trái là mã hồ sơ và hình minh họa, bên phải là nội dung tiếng Anh và nguồn ghi. E hoặc Esc đóng sổ. Khi mở một tài liệu, camera đọc trang tại chỗ riêng. Đóng trang trả lại góc nhìn cũ. Người chơi có thể suy luận bằng biểu tượng trên ống, van, phiếu, xác và ổ nguồn khi bỏ qua văn bản.
+
+## PixelFX trên màn hình
+
+Mỗi lần mở Cyber Book, vệt quét chạy một lượt trên hình bên trái trong khoảng hai giây. Nội dung bên phải đọc được ngay. E và Esc vẫn đóng trang trong lúc quét. Bảng cạnh lối vào Medical quét hình người. Màn hình hướng bay và terminal phát lại hiển thị hologram. Khi terminal báo SIGNAL LOST, hình clone nhiễu thay hologram. Phát lại khôi phục hologram. Các hiệu ứng chỉ minh họa trạng thái, không quyết định lời giải.
+
+Bảng bên phải buồng lái mở Jovian Sim bằng E. Dòng N / FLIGHT SIM ở buồng ấp mở cùng chức năng. Tín hiệu nhân tạo của trạm Ganymede và dữ liệu băng Europa là manh mối mô phỏng độc lập với Kepler-B.

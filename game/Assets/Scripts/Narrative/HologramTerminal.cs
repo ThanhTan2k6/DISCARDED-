@@ -13,6 +13,20 @@ namespace Discarded.Narrative
 
         public bool Revealed { get; private set; }
 
+        public bool SignalLost => Revealed && elapsed >= duration;
+
+        public string Display
+        {
+            get
+            {
+                if (!Revealed)
+                    return "AIRLOCK 07\nE   /   PLAY LOG";
+                if (!SignalLost)
+                    return "PODS 405 - 408\nAUTO EJECT";
+                return "NEXT   /   409\nSIGNAL LOST\nN  RADAR    Q  EXIT";
+            }
+        }
+
         private void Awake()
         {
             startPositions = new Vector3[podEchoes.Length];
@@ -35,7 +49,8 @@ namespace Discarded.Narrative
             elapsed = Mathf.Min(elapsed + seconds, duration);
             for (int i = 0; i < podEchoes.Length; i++)
             {
-                float progress = Mathf.Clamp01(elapsed / duration - i * .095f);
+                float delay = .35f * i / Mathf.Max(1, podEchoes.Length - 1);
+                float progress = Mathf.InverseLerp(delay, 1f, elapsed / duration);
                 podEchoes[i].position = Vector3.Lerp(startPositions[i], destinations[i].position, progress);
             }
         }
