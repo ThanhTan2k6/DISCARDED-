@@ -1,0 +1,25 @@
+JOVIAN SIM   /   Image credits
+
+PIA07782   Cassini Best Maps of Jupiter Cylindrical Map
+Credit: NASA/JPL/Space Science Institute
+https://images.nasa.gov/details/PIA07782
+
+PIA02308   Global image of Io true color
+Credit: NASA/JPL/University of Arizona
+https://images.nasa.gov/details/PIA02308
+
+PIA19048   Europa Stunning Surface
+Credit: NASA/JPL-Caltech/SETI Institute
+https://images.nasa.gov/details/PIA19048
+
+PIA00716   Ganymede Color Global
+Credit: NASA/JPL
+https://images.nasa.gov/details/PIA00716
+
+PIA03456   Global Callisto in Color
+Credit: NASA/JPL/DLR
+https://images.nasa.gov/details/PIA03456
+
+State vectors and mean radii: NASA/JPL Horizons, center 500@599, 2025-Jan-01 00:00 TDB, ecliptic J2000, km and km/s.
+https://ssd.jpl.nasa.gov/horizons/
+Navigation, lighting, resource readings, probe results and flight times are fictional.
