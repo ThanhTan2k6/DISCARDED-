@@ -2,6 +2,10 @@
 
 Game trinh thám và giải đố 3D góc nhìn thứ nhất. Clone #409 tỉnh dậy trên Vanguard-07. Xác các clone đã chết ở lại trong môi trường và trở thành một phần lời giải.
 
+## Bản web v0.3 · Kepler-B
+
+[Chơi trên trình duyệt](https://discarded-vanguard07-playtest-409.h-ak-3228.chatgpt.site/) hoặc [dựng và chạy bản web](web/README.md) bằng Node.js. Bản Three.js góc nhìn ngang có hai chương Vanguard-07 và Kepler-B. Mã web, tài nguyên và bộ kiểm thử chạy độc lập với project Unity bên dưới.
+
 ## Chương mở đầu · Người thức sau tôi
 
 Nắp buồng ấp tự mở. Đi theo đèn sàn đến y tế. Toàn bộ chữ trong game dùng tiếng Anh. Nhìn vào sổ điện tử viền cam có thẻ E để đọc. E hoặc Esc đóng tài liệu. Sơ đồ tầng đặt ở đầu hành lang bên phải sau khu y tế. [Kịch bản và bản đồ có lời giải](docs/vertical-slice.md).
@@ -25,6 +29,8 @@ git lfs pull
 | `assets/source/` | File Blender/Astra, texture và audio nguồn |
 | `game/Assets/` | Models, Textures, Materials, Audio, Shaders, Scenes và Scripts |
 | `game/Packages/`, `game/ProjectSettings/` | Phụ thuộc và cấu hình dùng chung của Unity |
+| `web/` | Mã nguồn Three.js, tài nguyên chạy trên trình duyệt, công cụ và kiểm thử v0.3 |
+| [`assets/source/web/`](assets/source/web/README.md) | Mô hình trước khi nén, tệp Blender, địa hình và texture gốc của bản web |
 
 - [GDD trong repo](docs/baseline.md) · [Google Docs gốc](https://docs.google.com/document/d/1vWsWxXD490iaQ9hZpghjD7VdCZ34X4hd3x707LqpkuU/edit?tab=t.0)
 - [Pipeline asset](docs/asset_pipeline.md) · [Spec lát cắt](docs/vertical-slice.md) · [Manh mối](docs/clues.md) · [Các phase](docs/production-plan.md)
