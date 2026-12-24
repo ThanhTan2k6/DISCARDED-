@@ -1,0 +1,25 @@
+{
+  "name": "discarded-vanguard-07",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "test": "node tools/check-assets.cjs && node tools/test.mjs && node tools/campaign-test.mjs && node tools/salt-test.mjs",
+    "assets": "node tools/assets.cjs && node tools/import-salt.cjs && node tools/repack.cjs",
+    "build": "node tools/build.cjs",
+    "web": "node tools/web-build.cjs",
+    "start": "node tools/serve.cjs"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "0.23.0",
+    "sharp": "0.35.6"
+  }
+}

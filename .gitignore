@@ -39,4 +39,8 @@ Thumbs.db
 /game/*.apk
 /game/*.aab
 /game/*.unitypackage
+
+# DISCARDED Web
+/web/node_modules/
+/web/build/
 /game/*.app

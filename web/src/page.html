@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>DISCARDED  /  0.3 — Kepler-B</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{background:#02050a;color:#e1f1f4;overflow:hidden;margin:0;font:13px system-ui}canvas{display:block;position:absolute;inset:0;margin:auto}#film{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 48% 44%,transparent 43%,#01050b30 73%,#00050b99 103%);mix-blend-mode:multiply}#boot{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;background:#05090d;z-index:10;transition:opacity .8s;pointer-events:none}
+#boot h1{margin:0 0 2rem;font-size:clamp(18px,4vw,58px);font-weight:300;letter-spacing:.43em;padding-left:.43em}#boot i{width:min(370px,62%);height:2px;background:#21323d}#boot b{display:block;background:#d9653d;height:2px;transition:width .2s;width:3%}#fail{position:absolute;bottom:7%;left:5%;width:90%;color:#fc9562}
+#pad{display:none}button{border:1px solid #bfe6ff46;color:#c7e7f4;background:#09171f77;border-radius:50%;width:55px;height:55px;margin:4px;font:22px system-ui}button:active{background:#acd6dbbb}#pause{position:fixed;inset:0;display:grid;place-items:center;background:#0006;font-size:42px}#pause[hidden]{display:none}
+@media(pointer:coarse){#pad{position:fixed;display:flex;justify-content:space-between;width:100%;bottom:4%;padding:0 3vw}}
+#console,#instruments{position:fixed;z-index:8;width:min(94vw,146vh,1180px);height:auto;box-shadow:0 0 0 200vmax #020712b8,0 20px 70px #0009;cursor:pointer}#console[hidden],#instruments[hidden]{display:none}#boot p{color:#b8c9d1;line-height:1.8;font-size:1rem;text-align:center;margin:1.5rem}
+@media(pointer:coarse){button{width:43px;height:43px;margin:2px}#pad{padding:0 1vw}}
+
+[hidden]{display:none!important}
+:root{--ochre:#ffd295;--pale:#f4f0e8}
+#boot{background:#041015;transition:opacity .54s}
+#boot p{font:13px Consolas,monospace;letter-spacing:.16em;text-transform:uppercase}
+#boot b{background:#ffc383}
+#film{background:radial-gradient(ellipse at 47% 47%,#02060900 42%,#060e1845 100%);pointer-events:none}
+#cover{position:fixed;inset:0;z-index:6;background:linear-gradient(90deg,#06131bed,#0618219e 26%,#04111d14 61%,transparent 78%),linear-gradient(0deg,#03121a99,transparent 37%);color:var(--pale);padding:clamp(24px,5vh,64px) 6vw;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}#cover section{position:relative}#cover section:before{content:'';position:absolute;inset:-35% -18% -35% -40%;z-index:-1;background:radial-gradient(ellipse,#02121bd6,transparent 70%);pointer-events:none}
+#cover header,#cover footer{display:flex;align-items:center;justify-content:space-between;width:100%;font:600 clamp(10px,1vw,14px) Consolas,monospace;letter-spacing:.13em}
+#cover header strong{font:600 clamp(14px,1.48vw,26px) 'Segoe UI',Arial;letter-spacing:.43em;display:flex;align-items:center;gap:1em}
+#cover svg{width:2.1em;height:2.1em;color:var(--ochre)}
+#cover section{width:fit-content;max-width:90vw}
+#cover h1{font:300 clamp(54px,8.7vw,158px)/.98 'Segoe UI',sans-serif;letter-spacing:-.055em;margin:1.2vh 0 1.1vh -.052em}
+#cover p{font:400 clamp(12px,1.23vw,21px)/1.65 'Segoe UI',sans-serif;color:#edf5f6;margin:0 0 3.7vh;max-width:29em;text-shadow:0 2px 8px #021119}
+#cover small{font:600 clamp(11px,1.15vw,16px) Consolas,monospace;letter-spacing:.22em;color:var(--ochre)}
+#cover nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cover button,#dock button{margin:0;color:inherit;font:600 clamp(13px,1.12vw,17px) 'Segoe UI',sans-serif;cursor:pointer;background:#07181e70;border-radius:3px;width:auto;height:auto;min-height:36px;padding:1em 1.5em;border:1px solid #fff5;transition:background .2s}
+#cover #go{background:var(--ochre);color:#152327;border-color:transparent}
+#cover button:hover,#dock button:hover{background:#096068cc}
+#cover #go:hover{background:white}
+#cover button:disabled{opacity:.6}
+#cover footer{color:#e0ebedbc;font-weight:500}
+#cover .gear{background:transparent;border:none;border-bottom:1px solid #fff7;color:var(--pale);font-size:13px;padding:4px 0}
+#feed,#meter,#stats,#dock{position:fixed;color:white;z-index:4;text-shadow:0 1px 7px #010407}
+#feed{top:8%;left:50%;transform:translateX(-50%);padding:9px 20px;background:linear-gradient(90deg,transparent,#06151dd9 12%,#06151dcc 88%,transparent);width:max-content;max-width:84vw;font:500 clamp(14px,1.28vw,21px) 'Segoe UI';text-align:center;pointer-events:none}
+#meter{top:15%;left:38%;width:24%;height:4px;background:#06232e77}
+#meter i{display:block;background:#ff8650;height:100%}
+#stats{z-index:7;left:12px;top:12px;background:#071522c9;font:14px Consolas,monospace;padding:10px 13px}
+#dock{right:14px;top:14px;display:flex;gap:6px}
+#dock button{padding:5px 10px;background:#0316208c;letter-spacing:.08em;font:600 13px Consolas,monospace;min-height:28px}
+#pad{z-index:4}
+#travel{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:0;background:radial-gradient(ellipse at 52% 51%,#fff,#c5ebff 39%,#4c90bf 76%,#0d233c);transition:opacity .48s}
+#travel.on{opacity:1}
+@media(max-height:550px){#cover{padding:4vh 5vw}#cover h1{font-size:14vh}#cover p{font-size:12px;margin-bottom:3vh}#cover button{padding:.61em 1.05em}#cover footer{font-size:9px}}
+@media(orientation:portrait){#cover{padding:6vh 5vw;background:linear-gradient(#041118de,transparent 35%,#02121aab 53%,#020b12 90%)}#cover section{margin-top:28vh}#cover h1{font-size:16vw}#cover button{padding:.8em 1.2em}#cover footer span{display:none}#cover header strong{letter-spacing:.28em}}
+</style></head><body><div id="film"></div>
+<div id="boot"><h1>DISCARDED</h1><i><b id="bar"></b></i><p id="tip">Kepler-B　/　Biển muối</p><div id="fail"></div></div>
+<div id="cover" hidden>
+<header><strong><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="22" cy="22" r="16"/><path d="M2 31L42 13M10 38L41 24M3 20L34 6"/></svg>DISCARDED</strong>V 0.3　 /　 SIGNAL</header>
+<section><small>CHƯƠNG 02　/　BIỂN MUỐI</small>
+<h1>KEPLER-B</h1><p>Theo dấu ba trụ cộng hưởng. Tìm con tàu mất tích dưới lớp muối trước khi cơn bão xóa sạch dấu vết.</p>
+<nav><button id="go">Khám phá Kepler-B</button><button id="ship">01　Vanguard-07</button><button id="watch">Xem chơi mẫu</button></nav></section>
+<footer><button class="gear" id="details">Hình ảnh · Tự động</button><span>A D　 /　 SPACE　 /　 E　 /　 Q　 /　 Z</span></footer>
+</div>
+<div id="dock" hidden><button id="home">MENU</button><button id="zoom" title="Góc nhìn gần (Z)">Z</button><button id="help">TAB</button></div><div id="feed" hidden></div><div id="meter" hidden><i></i></div><div id="travel"></div><div id="stats" hidden></div>
+<div id="pad"><div><button data-k="KeyA">‹</button><button data-k="KeyD">›</button></div><div><button data-k="ShiftLeft">»</button><button data-k="KeyQ">◎</button><button data-k="KeyE">◇</button><button data-k="Space">↑</button></div></div>
+<div id="pause" hidden>Ⅱ</div><script>
+function errorView(m){document.querySelector('#boot').style.opacity=1;document.querySelector('#fail').textContent=String(m).slice(0,300)}
+onerror=(s,f,l,c,e)=>errorView(s+' / '+l+' '+c);onunhandledrejection=e=>errorView(e.reason)
+window.media=/*ASSETS*/;</script><script>/*CODE*/</script></body></html>
