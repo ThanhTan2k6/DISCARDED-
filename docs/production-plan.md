@@ -14,6 +14,8 @@ Bản chơi tầng 07 mở rộng Phase 1–2 với khu y tế, vòng sinh hoạ
 
 ## Điểm phối hợp
 
+Bản thử Recovery v0.4 thuộc Phase 3. Chạy [phiếu playtest](playtest-recovery.md) với hai người chưa biết lời giải trên máy khác trước khi đánh giá Phase 4. Ghi riêng thời gian qua cửa đầu tiên, thời gian từ lúc hồi sinh đến khi rút pin, tỷ lệ hoàn thành tự lực và chỗ người chơi hiểu sai tín hiệu. Không tính lượt kiểm thử tự động vào số người chơi.
+
 - Người làm gameplay cung cấp mô hình tương tác, thông số va chạm và vị trí gắn pin. Người làm art xác nhận tầm với, pivot, tỷ lệ, chi tiết nhìn thấy từ camera và vị trí socket.
 - Phase 1 dùng một bộ module có thể tái sử dụng và proxy đúng kích thước cho phần đang dựng. Chốt chi tiết bề mặt, ánh sáng và chuyển động phụ sau khi camera và chiều dài đường chạy ổn định.
 - Ưu tiên ba nhịp bắt buộc khi cần cắt khối lượng sản xuất: hồi sinh và tìm xác #409, lắp pin, và hé lộ qua cửa kính/terminal. Giảm biến thể vật liệu, cảnh phụ và hoạt ảnh trang trí trước.

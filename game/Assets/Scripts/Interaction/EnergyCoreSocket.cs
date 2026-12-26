@@ -13,6 +13,17 @@ namespace Discarded.Interaction
         [SerializeField] private BlastDoor door;
 
         public ChargeState State { get; private set; }
+        private Vector3 carryHome;
+        public Transform CarryPoint => carryMount;
+        private void Awake() => carryHome = carryMount.localPosition;
+
+        public void Swing(float height, float roll)
+        {
+            carryMount.localPosition = carryHome + Vector3.up * height;
+            if (State == ChargeState.Carried)
+                core.localRotation = Quaternion.Euler(0,roll,0);
+        }
+
         public Transform PickupPoint => bodyMount;
         public Transform InstallPoint => socketMount;
 
@@ -38,6 +49,7 @@ namespace Discarded.Interaction
         public void ResetCharge()
         {
             State = ChargeState.OnBody;
+            carryMount.localPosition = carryHome;
             Place(bodyMount);
         }
 

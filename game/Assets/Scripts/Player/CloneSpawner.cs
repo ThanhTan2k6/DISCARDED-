@@ -10,6 +10,7 @@ namespace Discarded.Player
         [SerializeField, Min(0f)] private float recoveryTime = 1.15f;
         private float remaining;
 
+        public GameObject Remains => previousBody;
         public CloneCharacterController Clone => clone;
         public bool Recovering { get; private set; }
         public int Sacrifices { get; private set; }

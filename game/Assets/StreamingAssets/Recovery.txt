@@ -1,0 +1,28 @@
+DISCARDED / RECOVERY   •   Model and texture credits
+
+Based on source files already in assets/source/web. All models below are
+used under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ .
+No endorsement is implied.
+
+Animated Spaceman in Space Suit Walks on Moon — LasquetiSpice
+https://sketchfab.com/3d-models/animated-spaceman-in-space-suit-walks-on-moon-e962273d92c54ec2b40c6652b7e16c30
+Original backdrop removed in the web source. Reposed and divided into
+a suit, articulated limbs, first-person boots and gauntlet. Added visor,
+battery carrier and animation. Original textures are mapped in Unity.
+
+Cryopod — epilogueronin
+https://sketchfab.com/3d-models/cryopod-b24a4d1c4d93489ba5ced1a45d5cfa12
+
+Sci Fi Wall — Siamak Tavakoli
+https://sketchfab.com/3d-models/sci-fi-wall-9f4dd165739044c6b6940beaaaeeb897
+
+Sci-fi_wall — chrispes
+https://sketchfab.com/3d-models/sci-fi-wall-154b1c17c77742cbad146575c258ad41
+
+Diesel generator — epilogueronin
+https://sketchfab.com/3d-models/diesel-generator-7a0b72c7d01944a8aafab59d44eb120e
+
+Environment models are recentered, rescaled and converted from GLB to
+FBX. Base color, normals, metal/roughness and emission data are adapted
+to the Recovery material. The pressure frames and trays are original.
+

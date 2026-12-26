@@ -6,13 +6,15 @@ Game trinh thám và giải đố 3D góc nhìn thứ nhất. Clone #409 tỉnh 
 
 [Chơi trên trình duyệt](https://discarded-vanguard07-playtest-409.h-ak-3228.chatgpt.site/) hoặc [dựng và chạy bản web](web/README.md) bằng Node.js. Bản Three.js góc nhìn ngang có hai chương Vanguard-07 và Kepler-B. Mã web, tài nguyên và bộ kiểm thử chạy độc lập với project Unity bên dưới.
 
-## Chương mở đầu · Người thức sau tôi
+## Unity v0.4 · Người thức sau tôi
+
+Mở scene `VerticalSlice` để chơi bản thử Recovery. Trong buồng ấp, bảng ECHO bên phải cửa y tế lưu một phần ký ức qua lần hồi sinh. Đếm các vạch sáng trên tàu và bấm E vào từng phím. Có thể bỏ qua bảng này để đi hết tuyến chính. Xem [phiếu thử bản Windows không tiết lộ lời giải](docs/playtest-recovery.md).
 
 Nắp buồng ấp tự mở. Đi theo đèn sàn đến y tế. Toàn bộ chữ trong game dùng tiếng Anh. Nhìn vào sổ điện tử viền cam có thẻ E để đọc. E hoặc Esc đóng tài liệu. Sơ đồ tầng đặt ở đầu hành lang bên phải sau khu y tế. [Kịch bản và bản đồ có lời giải](docs/vertical-slice.md).
 
 ## Mở project
 
-Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm Play. Dùng **WASD** để đi, **chuột** để nhìn, **Shift** để chạy, **Space** để nhảy, **E** khi nhìn vào vật tương tác và **R** để chơi lại. **Esc** thoát xem manh mối hoặc thả chuột. Bấm chuột trái để chơi tiếp, **Q** để thoát sau khi thả chuột hoặc kích hoạt terminal. Bản mở đầu hiện nằm trên nhánh `feat/vertical-slice-opening`.
+Mở thư mục `game/` bằng **[Unity 6.3 LTS 6000.3.10f1](https://unity.com/releases/editor/whats-new/6000.3.10f1)**. Mở `Assets/Scenes/VerticalSlice/VerticalSlice.unity` rồi bấm Play. Dùng **WASD** để đi, **chuột** để nhìn, **Shift** để chạy, **Space** để nhảy, **E** khi nhìn vào vật tương tác và **R** để chơi lại. **Esc** thoát xem manh mối hoặc thả chuột. Bấm chuột trái để chơi tiếp, **Q** để thoát sau khi thả chuột hoặc kích hoạt terminal.
 
 ```powershell
 git lfs install

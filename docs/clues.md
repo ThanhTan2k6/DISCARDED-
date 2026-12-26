@@ -15,6 +15,14 @@ Người chơi điều tra bằng những vật họ tìm được trong môi tr
 - Kiểm tra câu đố pin khi tắt tiếng và khi không đọc chữ trên phiếu. Dùng hình dạng, biểu tượng và vị trí làm tín hiệu chính, với màu và âm thanh hỗ trợ.
 - Ghi nhận việc đã xem trong trạng thái scene nếu cần cho kiểm thử hoặc phản hồi. Cửa kiểm tra pin đã lắp. Người chơi có thể suy luận từ môi trường và giải đố trước khi mở phiếu.
 
+## ECHO
+
+Đây là manh mối phụ về #408. Mỗi phím có một đến bốn vạch. Dải cam bên trái là điểm bắt đầu của từng mẫu. Có thể đối chiếu hình dạng khi tắt âm thanh.
+
+1. Từ cửa y tế nhìn sang giường trái. Đọc ba nhóm vạch trên tường từ trái sang phải rồi quay về bảng ECHO, nhập **1 · 2 · 4**. Nhập đúng với #409 sẽ lưu bước đầu và đợi clone tiếp theo.
+2. Khi #410 tỉnh, trên lối ra khỏi buồng ấp xuất hiện mẫu **3 · 1 · 2**. Nhập mẫu này sau bước đầu để xem lời khai của #408. Nếu đã hồi sinh trước khi tìm thấy bảng, vẫn giải được theo cùng thứ tự.
+3. Nhập sai chỉ xóa chuỗi đang nhập. Nhấn R để xóa cả hai bước cùng tuyến chính. Các mảng trên MemoryRelay là nguồn dữ liệu của thứ tự phím. Khi chỉnh thứ tự trong prefab, bố trí lại các nhóm vạch tương ứng.
+
 ## Dữ liệu
 
 Khi cần nhiều manh mối, mỗi đầu mối có ID ổn định, vật mang tin, cách tiếp cận, nội dung hoặc tín hiệu quan sát, và sự kiện/câu đố liên quan. Ví dụ `maintenance_slip`, `discarded_pods`, `disposal_hologram`. Lát cắt chỉ cần tham chiếu cục bộ trong scene. Ship Log, liên kết manh mối và trạng thái lưu qua nhiều scene thuộc phase mở rộng.

@@ -41,10 +41,16 @@ Hồ sơ trùng số giường và những ký ức về khung cửa xanh và co
 ## Luật triển khai
 
 - Điều khiển góc nhìn thứ nhất bằng WASD và chuột, có nhảy và chạy bằng Shift. Người chơi nhìn vào vật trong tầm với để tương tác. Vách và cửa chặn cả đường đi lẫn tương tác xuyên phòng.
-- Sự cố điện xảy ra một lần mỗi lượt. Đi, chạy và nhảy qua vùng hồ quang đều phải kích hoạt cùng trạng thái ngắt mạch. Xác có tư thế và collider cố định, mang pin có thể tháo được từ cả hai phía.
+- Sự cố điện xảy ra một lần mỗi lượt. Đi, chạy và nhảy qua vùng hồ quang đều phải kích hoạt cùng trạng thái ngắt mạch. Trong 0,84 giây đầu, thân hạ xuống theo hoạt ảnh và bốn chi dùng khớp vật lý. Trước khi #410 tỉnh, xác trở về tư thế ổn định. Collider chính giữ nguyên, pin tháo được từ cả hai phía.
 - Pin đi theo một chiều `trên xác → người chơi mang → ổ nguồn`. Tương tác lại không nhân đôi pin hoặc chạy lại hoạt ảnh cửa. Tài liệu, xác và ổ nguồn đều tiếp cận được khi người chơi quay lại.
 - Một lần hồi sinh trong cùng scene. R đặt lại cả lượt. Terminal cho phép phát lại bằng E, chơi lại bằng R hoặc thoát bằng Q.
 - Asset cần cho slice gồm clone dùng chung mô hình tĩnh, buồng ấp, sàn/vách công nghiệp, vùng hồ quang, đồ đạc trong từng khoang, chín tài liệu, bảng ba van, xác nền, pin, cửa, phiếu bảo trì, cửa kính/cụm kén và terminal. Dùng lại module giữa các khoang.
+
+## Recovery v0.4
+
+- ECHO nằm bên phải cửa y tế. Bộ nhớ giữ bước đầu qua lần chết. Có thể giải cả hai bước sau khi #410 tỉnh. Hoàn thành bảng này cho biết thêm về lượt phóng, không cấp nguồn cho cửa. Xem [quy tắc và lời giải](clues.md#echo).
+- Prefab `Assets/Prefabs/RecoveryDeck.prefab` chứa các điểm đặt, bảng ký ức, mô hình, vùng nhìn xa, đèn và âm thanh. Hai mô hình xác cũ trong scene được tắt. Nếu cần tháo prefab, bật lại cả hai đối tượng Static suit pose trước khi thử.
+- Kiểm tra ảnh từ buồng ấp, cửa y tế và ổ nguồn ở cùng kích thước. Đảm bảo thấy vạch ở y tế, không đi xuyên kén, đủ chỗ đứng trước ECHO. Thử nhập sai từng bước và nhấn R sau khi giải xong. Chạy lượt khác bỏ qua ECHO. Khi mở sổ hoặc radar, găng tay và hiệu ứng kính phải ẩn.
 
 ## Phạm vi về sau
 
@@ -61,6 +67,8 @@ Xem [thiết kế Vanguard-07 và khám phá các điểm đến](space-explorat
 - Thử cả lối chính và lối kỹ thuật vào vùng hồ quang, đi vòng bàn bảo trì, sau đó kiểm tra góc nhìn khi rẽ vào phòng quan sát. Mỗi khoang cần đọc được ở tầm mắt bằng hình khối, ánh sáng và biển trên tàu.
 - Thử đi, chạy và nhảy vào vùng hồ quang. Mỗi lần thử từ scene sạch chỉ sinh một clone và để lại một lối qua được.
 - Đọc phiếu nhiều lần, thử mở cửa trước khi có pin và tương tác lại sau khi cửa mở. Xác nhận pin và cửa luôn có trạng thái nhất quán.
+- Từ cả hai phía của xác, ngắm vào mặt sáng của pin và bấm E. Sau khi rút, thẻ trên giáp chỉ còn số 409. Bảng trong buồng ấp và hành lang chuyển từ gợi ý tìm pin sang chỉ dẫn tới AUX.
+- Đứng sát cột điện khi cầm pin, kiểm tra pin vẫn thấy rõ ở góc phải. Từ lối vào buồng lái phải đọc được biển BRIDGE và bảng ổ nguồn. Thử khi tay trống để thấy NO CELL. Sau khi lắp, pin nằm giữa đế, mặt sáng quay ra ngoài và bảng báo ONLINE.
 - Chơi lại từ đầu và xác nhận đoạn mất điện, xác, pin, cửa và terminal trở về trạng thái mặc định.
 - Cho ít nhất hai người lần đầu tự chơi. Ghi thời gian, vị trí mắc và cách họ hiểu xác clone cũng như chuỗi phiếu → pin → cửa. Điều chỉnh tín hiệu trong scene trước khi thêm hướng dẫn.
 

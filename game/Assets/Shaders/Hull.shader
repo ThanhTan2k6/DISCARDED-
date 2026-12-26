@@ -11,7 +11,7 @@ Shader "Discarded/Worn hull"
     {
         Tags { "RenderType"="Opaque" }
         CGPROGRAM
-        #pragma surface surf Standard fullforwardshadows
+        #pragma surface surf Standard noforwardadd
         #pragma target 3.0
         sampler2D _Grain;
         fixed4 _Color;

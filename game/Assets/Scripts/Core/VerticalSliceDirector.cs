@@ -15,6 +15,7 @@ namespace Discarded.Core
         [SerializeField] private GameObject liveBus;
         [SerializeField] private TextMesh bayDisplay;
         [SerializeField] private TextMesh faultDisplay;
+        [SerializeField] private TextMesh suitDisplay;
         [SerializeField] private TextMesh socketDisplay;
         [SerializeField] private TextMesh archiveDisplay;
         [SerializeField] private Light pickupLight;
@@ -38,6 +39,8 @@ namespace Discarded.Core
         private Renderer[] lettering;
         [SerializeField] private PixelDisplay[] displays = new PixelDisplay[0];
         public SurveyConsole survey;
+        [SerializeField] private RecoveryDeck recoveryPrefab;
+        private RecoveryDeck recovery;
         private float walked;
         private float denied;
         private float defaultFov;
@@ -61,6 +64,11 @@ namespace Discarded.Core
         {
             lettering = System.Array.ConvertAll(signs, sign => sign.GetComponent<Renderer>());
             defaultFov = view.fieldOfView;
+            if (recoveryPrefab)
+            {
+                recovery = Instantiate(recoveryPrefab);
+                recovery.Bind(this,view);
+            }
         }
 
         private void Start()
@@ -131,6 +139,7 @@ namespace Discarded.Core
                 if (survey.Open)
                 {
                     survey.Frame(view);
+                    if (recovery) recovery.Advance(this,0,wakeTime,true);
                     return;
                 }
             }
@@ -177,6 +186,7 @@ namespace Discarded.Core
             RefreshDeck();
             if (!spawner.Recovering)
                 FollowEye();
+            if (recovery) recovery.Advance(this,seconds,wakeTime,survey && survey.Open);
         }
 
         public void ResetOpening()
@@ -192,12 +202,13 @@ namespace Discarded.Core
             openingAudio.Stop();
             openingAudio.Play();
             spawner.ResetCycle();
+            core.ResetCharge();
             Wake();
             door.ResetDoor();
-            core.ResetCharge();
             terminal.ResetReveal();
             walked = 0;
             denied = 0;
+            if (recovery) recovery.ResetDeck(this);
             RefreshDeck();
             FollowEye();
         }
@@ -206,9 +217,29 @@ namespace Discarded.Core
         {
             canopy.ResetDoor();
             wakeTime = 0;
-            wakeDisplay.text = spawner.Sacrifices == 0
-                ? "VANGUARD-07    /    409\nEARLY RELEASE\nREPORT TO MEDICAL\nN   /   FLIGHT SIM"
-                : "VANGUARD-07    /    410\n409   /   SIGNAL LOST\nRECOVER 409'S SUIT CELL";
+            RefreshRecoverySigns();
+        }
+
+        private void RefreshRecoverySigns()
+        {
+            bool onBody = core.State == EnergyCoreSocket.ChargeState.OnBody;
+            bool installed = core.State == EnergyCoreSocket.ChargeState.Installed;
+            if (suitDisplay)
+                suitDisplay.text = onBody ? "409  /  E" : "409";
+            if (spawner.Sacrifices == 0)
+            {
+                wakeDisplay.text = "VANGUARD-07    /    409\nEARLY RELEASE\nREPORT TO MEDICAL\nN   /   FLIGHT SIM";
+                bayDisplay.text = "VANGUARD-07   /   CLONE 409\nBRIDGE OFFLINE\nOBSERVATION    >";
+            }
+            else
+            {
+                const string podHeader = "VANGUARD-07    /    410\n409   /   SIGNAL LOST\n";
+                const string bayHeader = "CLONE 410   /   RECOVERY\n409   -   SIGNAL LOST\n";
+                wakeDisplay.text = onBody ? podHeader + "RECOVER 409'S SUIT CELL"
+                    : installed ? podHeader + "BRIDGE ONLINE" : podHeader + "CONNECT CELL TO AUX";
+                bayDisplay.text = onBody ? bayHeader + "CHECK SUIT 409    >"
+                    : installed ? bayHeader + "BRIDGE ONLINE    >" : bayHeader + "CELL TO AUX    >";
+            }
         }
 
         private void MoveClone(Vector2 move, bool jump, float seconds)
@@ -241,9 +272,6 @@ namespace Discarded.Core
             hazardLamp.intensity = tripped ? 3f : 4f + Mathf.Sin(clock * 24f);
             pickupLight.enabled = onBody;
             socketLamp.color = installed ? safe : alarm;
-            bayDisplay.text = tripped
-                ? "CLONE 410   /   RECOVERY\n409   -   SIGNAL LOST\nCHECK SUIT 409    >"
-                : "VANGUARD-07   /   CLONE 409\nBRIDGE OFFLINE\nOBSERVATION    >";
             faultDisplay.text = tripped ? "BUS 07   /   ISOLATED" : "DANGER   /   LIVE BUS";
             socketDisplay.text = installed ? "ONLINE" : denied > 0 ? "NO CELL" : "E   /   AUX";
             archiveDisplay.text = terminal.Display;
@@ -267,9 +295,15 @@ namespace Discarded.Core
             if (!Physics.Raycast(eye.position, eye.forward, out var hit, interactionRange,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
                 return;
+            if (recovery && recovery.relay.Press(hit.collider))
+            {
+                recovery.Touch();
+                return;
+            }
             if (!hit.collider.TryGetComponent<OpeningInteractable>(out var target))
                 return;
 
+            if (recovery) recovery.Touch();
             switch (target.Kind)
             {
                 case OpeningInteractable.Action.Survey:
@@ -280,7 +314,9 @@ namespace Discarded.Core
                     openingAudio.PlayOneShot(cellClick, .35f);
                     break;
                 case OpeningInteractable.Action.Isolate:
-                    if (interlock.Select(target))
+                    bool isolated = interlock.Select(target);
+                    if (recovery) recovery.Turn(target.transform,isolated);
+                    if (isolated)
                         openingAudio.PlayOneShot(doorRelease);
                     else
                         openingAudio.PlayOneShot(cellClick, .5f);
@@ -290,13 +326,19 @@ namespace Discarded.Core
                     break;
                 case OpeningInteractable.Action.TakeCore:
                     if (core.Take())
+                    {
+                        RefreshRecoverySigns();
                         openingAudio.PlayOneShot(cellClick);
+                    }
                     break;
                 case OpeningInteractable.Action.InstallCore:
                     if (core.State == EnergyCoreSocket.ChargeState.OnBody)
                         denied = 1.5f;
                     if (core.Install())
+                    {
+                        RefreshRecoverySigns();
                         openingAudio.PlayOneShot(doorRelease);
+                    }
                     break;
                 case OpeningInteractable.Action.ReadArchive:
                     if (!door.IsOpen)
@@ -330,9 +372,10 @@ namespace Discarded.Core
                 if (!sign.gameObject.activeInHierarchy)
                     continue;
                 var delta = sign.position - eye.position;
-                lettering[i].enabled = Vector3.Dot(sign.forward, delta) > 0 &&
+                bool visible = delta.sqrMagnitude < 20f * 20f && Vector3.Dot(sign.forward, delta) > 0 &&
                     !Physics.Linecast(eye.position, sign.position, Physics.DefaultRaycastLayers,
                         QueryTriggerInteraction.Ignore);
+                if (lettering[i].enabled != visible) lettering[i].enabled = visible;
             }
         }
     }
